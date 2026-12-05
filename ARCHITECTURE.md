@@ -114,8 +114,8 @@ ownership filters (`{"user_id": user["_id"], ...}`) are applied in one place per
 
 Measured figures are in README → *Performance & memory*.
 
-## Deployment shape (not deployed yet)
+## Deployment
 
-See [DEPLOYMENT.md](DEPLOYMENT.md). Vercel serves the SPA and proxies `/api/*` to a Render free web service (single
+Live at https://context-iq-ai-eight.vercel.app. See [DEPLOYMENT.md](DEPLOYMENT.md). Vercel serves the SPA and proxies `/api/*` to a Render free web service (single
 worker); MongoDB Atlas stores all data, original files and embeddings; Groq generates answers. Render's disk is
 ephemeral, so the ChromaDB index is rebuilt from MongoDB at startup and models are prefetched during the build.

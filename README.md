@@ -2,6 +2,10 @@
 
 > **Your documents. Your knowledge. Grounded AI answers.**
 
+**Live application: [context-iq-ai-eight.vercel.app](https://context-iq-ai-eight.vercel.app)** — create an account and
+upload your own documents. *The API runs on a free instance that sleeps when idle; the first request after a quiet period
+can take about a minute.*
+
 ContextIQ AI is a knowledge platform built on **Retrieval-Augmented Generation (RAG)**. It indexes your documents,
 embeds them on your own server, retrieves the most relevant passages with semantic, keyword or hybrid search, and
 generates answers through the **Groq API** that cite verifiable sources. Every pipeline stage can also be inspected,
@@ -11,13 +15,28 @@ tuned, compared and evaluated.
 
 ## Contents
 
-1. [Features](#features) · 2. [Tech stack](#technology-stack) · 3. [Architecture](#architecture) ·
+[Product showcase](#product-showcase) · 1. [Features](#features) · 2. [Tech stack](#technology-stack) · 3. [Architecture](#architecture) ·
 4. [Installation (Windows)](#local-installation-windows--powershell) · 5. [Configuration](#environment-variables) ·
 6. [Using the app](#using-the-app) · 7. [Testing](#running-tests) · 8. [Performance](#performance--memory) ·
 9. [Troubleshooting](#troubleshooting) · 10. [Deployment](#deployment) · 11. [Service limits](#service-limits)
 
 Further documentation: [ARCHITECTURE.md](ARCHITECTURE.md) · [RAG_PIPELINE.md](RAG_PIPELINE.md) ·
 [DATABASE_SCHEMA.md](DATABASE_SCHEMA.md) · [API_DOCUMENTATION.md](API_DOCUMENTATION.md) · [DEPLOYMENT.md](DEPLOYMENT.md)
+
+---
+
+## Product showcase
+
+Screenshots of the live application with a sample *Renewable Energy Research* knowledge base.
+
+| | |
+|---|---|
+| ![Landing page](docs/screenshots/01-landing-page.webp) | ![Dashboard](docs/screenshots/02-dashboard.webp) |
+| **Landing page** | **Dashboard** — documents, chunks, queries, latency and token usage from real activity |
+| ![Document details](docs/screenshots/03-document-management.webp) | ![AI chat with citations](docs/screenshots/04-ai-chat-citations.webp) |
+| **Document management** — metadata, per-stage processing timings and page-aware chunks | **AI chat** — streamed, grounded answers with clickable `[S1]` citations and a sources panel showing cosine, BM25 and RRF scores |
+| ![Hybrid search](docs/screenshots/05-hybrid-search.webp) | ![RAG evaluation](docs/screenshots/06-rag-evaluation.webp) |
+| **Hybrid search** — semantic + keyword retrieval fused with RRF, with a latency breakdown and highlighted terms | **RAG evaluation** — Precision@K, Recall@K, MRR, hit rate and context relevance per question |
 
 ---
 
@@ -129,6 +148,7 @@ ContextIQ/
 │   ├── requirements.txt         # pinned runtime dependencies (no PyTorch)
 │   ├── requirements-dev.txt     # + pytest, ruff
 │   ├── .env.example · .env.production.example
+├── docs/screenshots/            # product screenshots used in this README
 ├── frontend/
 │   ├── src/{components,features,hooks,layouts,pages,routes,services,store,types,utils,test}
 │   ├── package.json · vite.config.ts · .env.example
@@ -312,7 +332,8 @@ the target host before relying on these numbers.
 
 ## Deployment
 
-Step-by-step instructions are in **[DEPLOYMENT.md](DEPLOYMENT.md)** (GitHub → MongoDB Atlas → Render → Vercel).
+Live at **https://context-iq-ai-eight.vercel.app** (frontend on Vercel, API on Render, data in MongoDB Atlas).
+Step-by-step instructions to deploy your own instance: **[DEPLOYMENT.md](DEPLOYMENT.md)** (GitHub → MongoDB Atlas → Render → Vercel).
 
 | Part | Service | Configuration in the repository |
 |---|---|---|
