@@ -116,9 +116,9 @@ export function DocumentTable({ knowledgeBaseId, compact, onChanged }: { knowled
                     </td>
                     {!knowledgeBaseId && <td className="hidden max-w-40 truncate px-3 py-2.5 text-muted-foreground md:table-cell">{d.knowledge_base_name}</td>}
                     <td className="px-3 py-2.5"><DocStatusBadge status={d.status} reason={d.failure_reason} /></td>
-                    <td className="hidden px-3 py-2.5 tabular-nums sm:table-cell">{d.chunk_count || '—'}</td>
-                    <td className="hidden px-3 py-2.5 tabular-nums text-muted-foreground sm:table-cell">{formatBytes(d.file_size)}</td>
-                    <td className="hidden px-3 py-2.5 text-muted-foreground lg:table-cell">{timeAgo(d.created_at)}</td>
+                    <td className="hidden whitespace-nowrap px-3 py-2.5 tabular-nums sm:table-cell">{d.chunk_count || '—'}</td>
+                    <td className="hidden whitespace-nowrap px-3 py-2.5 tabular-nums text-muted-foreground sm:table-cell">{formatBytes(d.file_size)}</td>
+                    <td className="hidden whitespace-nowrap px-3 py-2.5 text-muted-foreground lg:table-cell">{timeAgo(d.created_at)}</td>
                     <td className="px-3 py-2.5">
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
