@@ -107,11 +107,11 @@ export function DocumentTable({ knowledgeBaseId, compact, onChanged }: { knowled
               <tbody>
                 {data.items.map((d) => (
                   <tr key={d.id} className="border-b border-border/60 last:border-0 hover:bg-muted/30">
-                    <td className="max-w-0 px-3 py-2.5">
-                      <Link to={`/documents/${d.id}`} className="flex items-center gap-2 font-medium hover:text-primary">
+                    <td className="w-full min-w-40 max-w-0 px-3 py-2.5 sm:min-w-56">
+                      <Link to={`/documents/${d.id}`} title={d.file_name} className="flex min-w-0 items-center gap-2 font-medium hover:text-primary">
                         <FileText className="size-4 shrink-0 text-muted-foreground" />
                         <span className="truncate">{d.file_name}</span>
-                        <span className="shrink-0 text-[10px] font-normal uppercase text-muted-foreground">{FILE_TYPE_LABEL[d.file_type] ?? d.file_type}</span>
+                        <span className="shrink-0 text-[10px] font-normal uppercase text-muted-foreground">{d.file_type === 'markdown' ? 'MD' : (FILE_TYPE_LABEL[d.file_type] ?? d.file_type)}</span>
                       </Link>
                     </td>
                     {!knowledgeBaseId && <td className="hidden max-w-40 truncate px-3 py-2.5 text-muted-foreground md:table-cell">{d.knowledge_base_name}</td>}

@@ -83,7 +83,7 @@ export default function Analytics() {
               <TimeLineChart data={data.latency_trend} xKey="date" series={[{ key: 'retrieval_ms', label: 'Retrieval' }, { key: 'generation_ms', label: 'Generation' }]} format={(v) => `${Math.round(v)}`} />
             </ChartCard>
             <ChartCard title="Average retrieval similarity" description="Daily mean cosine similarity — not answer accuracy" empty={!data.latency_trend.some((d) => d.avg_similarity != null)}>
-              <TimeLineChart data={data.latency_trend} xKey="date" series={[{ key: 'avg_similarity', label: 'Avg cosine' }]} format={(v) => v.toFixed(2)} />
+              <TimeLineChart data={data.latency_trend} xKey="date" series={[{ key: 'avg_similarity', label: 'Avg cosine' }]} format={(v) => v.toFixed(2)} yDomain={[0, 1]} />
             </ChartCard>
             <ChartCard title="Documents uploaded" empty={!data.document_uploads.some((d) => d.count)} emptyText="No uploads in this range.">
               <SimpleBarChart data={data.document_uploads} xKey="date" yKey="count" label="Uploads" />

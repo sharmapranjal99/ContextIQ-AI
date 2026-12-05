@@ -72,7 +72,7 @@ export interface LineSeries {
   color?: string
 }
 
-export function TimeLineChart({ data, xKey, series, format, height = '100%' }: { data: Record<string, unknown>[]; xKey: string; series: LineSeries[]; format?: (v: number) => string; height?: number | `${number}%` }) {
+export function TimeLineChart({ data, xKey, series, format, height = '100%', yDomain }: { data: Record<string, unknown>[]; xKey: string; series: LineSeries[]; format?: (v: number) => string; height?: number | `${number}%`; /** Fixed y range for fractional scores (e.g. [0, 1]); counts keep integer ticks. */ yDomain?: [number, number] }) {
   const colored = series.map((s, i) => ({ ...s, color: s.color ?? SERIES[i]! }))
   return (
     <div className="flex h-full flex-col">
@@ -82,7 +82,9 @@ export function TimeLineChart({ data, xKey, series, format, height = '100%' }: {
           <LineChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: -12 }}>
             <CartesianGrid vertical={false} stroke="var(--chart-grid)" />
             <XAxis dataKey={xKey} {...axisProps} minTickGap={24} tickFormatter={(v: string) => (typeof v === 'string' && v.length === 10 ? v.slice(5) : v)} />
-            <YAxis {...axisProps} allowDecimals={false} width={44} tickFormatter={format} />
+            {yDomain
+              ? <YAxis {...axisProps} domain={yDomain} allowDecimals ticks={[0, 0.25, 0.5, 0.75, 1].map((t) => yDomain[0] + t * (yDomain[1] - yDomain[0]))} width={44} tickFormatter={format} />
+              : <YAxis {...axisProps} allowDecimals={false} width={44} tickFormatter={format} />}
             <Tooltip content={<TooltipBox format={format} />} cursor={{ stroke: 'var(--chart-axis)', strokeDasharray: '3 3' }} />
             {colored.map((s) => (
               <Line key={s.key} type="monotone" dataKey={s.key} name={s.label} stroke={s.color} strokeWidth={2} dot={false} activeDot={{ r: 4, strokeWidth: 2, stroke: 'var(--card)' }} connectNulls />
