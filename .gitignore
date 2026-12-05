@@ -1,0 +1,50 @@
+# ---- secrets & local config ----
+.env
+.env.*
+!.env.example
+!.env.production.example
+*.pem
+*.key
+
+# ---- Python ----
+backend/.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# ---- local data (never commit vectors, uploads or databases) ----
+backend/data/
+backend/.model-cache/
+*.sqlite3
+*.db
+chroma/
+uploads/
+
+# ---- Node / frontend ----
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+.vite/
+
+# ---- logs & OS/editor files ----
+*.log
+backend.log
+frontend.log
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# ---- local tooling / backups (never commit) ----
+.claude/
+_claude-history-backup/
+*.bak
+
+# Internal working log (local paths, session notes) — kept local, not published
+PROGRESS.md

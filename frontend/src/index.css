@@ -1,0 +1,159 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@plugin '@tailwindcss/typography';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------------- Design tokens (light) ---------------- */
+:root {
+  --background: #f7f8fb;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --muted: #f1f3f8;
+  --muted-foreground: #5b6476;
+  --border: #e3e6ee;
+  --input: #d9dde7;
+  --primary: #4f46e5;
+  --primary-foreground: #ffffff;
+  --accent: #eef0fb;
+  --accent-foreground: #312e81;
+  --ring: #6366f1;
+  --sidebar: #ffffff;
+  --success: #15803d;
+  --warning: #b45309;
+  --danger: #dc2626;
+  --info: #2563eb;
+
+  /* chart tokens: validated categorical order (dataviz reference palette) */
+  --chart-grid: #e8ebf2;
+  --chart-axis: #8a93a6;
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+  --series-5: #ee7fac;
+  --series-6: #008a17;
+  --series-7: #6a4ce2;
+  --series-8: #ec4647;
+  color-scheme: light;
+}
+
+/* ---------------- Design tokens (dark — default) ---------------- */
+.dark {
+  --background: #0b1020;
+  --foreground: #e6e9f2;
+  --card: #111729;
+  --card-foreground: #e6e9f2;
+  --popover: #141b30;
+  --muted: #182039;
+  --muted-foreground: #8f98b0;
+  --border: #222b45;
+  --input: #2a3452;
+  --primary: #6366f1;
+  --primary-foreground: #ffffff;
+  --accent: #1b2342;
+  --accent-foreground: #c7d2fe;
+  --ring: #818cf8;
+  --sidebar: #0d1326;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #f87171;
+  --info: #60a5fa;
+
+  --chart-grid: #1f2840;
+  --chart-axis: #7c86a0;
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #d28e05;
+  --series-5: #e24d8b;
+  --series-6: #0aac23;
+  --series-7: #9887ef;
+  --series-8: #eb6263;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', 'JetBrains Mono', Consolas, monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+  --radius-xl: 0.875rem;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 35%, transparent);
+  }
+}
+
+/* thin scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--muted-foreground) 35%, transparent) transparent;
+}
+
+/* Markdown answer styling */
+.prose-ciq {
+  @apply prose prose-sm max-w-none dark:prose-invert prose-pre:bg-transparent prose-pre:p-0 prose-code:before:content-none prose-code:after:content-none prose-headings:font-semibold prose-a:text-primary;
+}
+.prose-ciq :not(pre) > code {
+  @apply rounded bg-muted px-1.5 py-0.5 text-[0.85em] font-medium;
+}
+
+/* highlight.js theme mapped to tokens (works in both modes) */
+.hljs { color: var(--foreground); }
+.hljs-keyword, .hljs-selector-tag, .hljs-built_in { color: #8b5cf6; }
+.hljs-string, .hljs-attr { color: #059669; }
+.dark .hljs-string, .dark .hljs-attr { color: #34d399; }
+.hljs-number, .hljs-literal { color: #d97706; }
+.hljs-comment { color: var(--muted-foreground); font-style: italic; }
+.hljs-title, .hljs-function { color: #2563eb; }
+.dark .hljs-title, .dark .hljs-function { color: #60a5fa; }
+.hljs-type, .hljs-class { color: #db2777; }
+
+/* subtle animated flow along pipeline connectors */
+@keyframes ciq-dash { to { stroke-dashoffset: -24; } }
+.flow-line { stroke-dasharray: 6 6; animation: ciq-dash 1.2s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .flow-line { animation: none; }
+}
+mark.hl { background: color-mix(in oklab, var(--warning) 30%, transparent); color: inherit; border-radius: 2px; padding: 0 1px; }

@@ -1,0 +1,22 @@
+# ContextIQ AI backend runtime dependencies (pinned). No PyTorch: embeddings and
+# reranking run on ONNX Runtime (CPU).
+fastapi==0.165.1
+uvicorn[standard]==0.55.0
+pydantic==2.14.4
+pydantic-settings==2.16.4
+pymongo==4.20.2
+PyJWT==2.15.1
+argon2-cffi==25.1.0
+python-multipart==0.0.34
+email-validator==2.4.0
+groq==1.7.0
+chromadb==1.5.9
+onnxruntime==1.32.0
+tokenizers==0.23.3
+huggingface_hub==2.6.0
+numpy==2.5.5
+pymupdf==2.2
+python-docx==1.2.0
+langchain-text-splitters==1.2.0
+httpx==0.29.0
+psutil==7.2.2

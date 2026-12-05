@@ -1,0 +1,58 @@
+# Render Blueprint — ContextIQ AI backend (free web service, no Docker).
+# Secrets are declared with `sync: false`: Render asks for their values in the dashboard
+# when the Blueprint is created; they are never stored in this repository.
+services:
+  - type: web
+    name: contextiq-api
+    runtime: python
+    plan: free
+    region: singapore
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt && python -m scripts.prefetch_models
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.9
+      - key: APP_ENV
+        value: production
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      # --- secrets / per-deployment values (entered in the Render dashboard) ---
+      - key: GROQ_API_KEY
+        sync: false
+      - key: MONGODB_URI
+        sync: false
+      - key: FRONTEND_URL          # e.g. https://contextiq-ai.vercel.app
+        sync: false
+      - key: CORS_ORIGINS          # same value as FRONTEND_URL
+        sync: false
+      # --- fixed production settings ---
+      - key: MONGODB_DATABASE
+        value: contextiq_ai
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: COOKIE_SAMESITE       # "lax": the frontend proxies /api through Vercel (same origin)
+        value: lax
+      - key: TRUSTED_PROXY_HOPS    # Vercel proxy -> Render load balancer
+        value: "2"
+      - key: MODEL_CACHE_DIR       # models are prefetched into the build output
+        value: .model-cache
+      - key: ONNX_THREADS          # free instance = 0.1 CPU
+        value: "1"
+      - key: BLAS_THREADS
+        value: "1"
+      - key: MALLOC_ARENA_MAX      # fewer glibc arenas -> lower RSS on Linux
+        value: "2"
+      - key: MAX_CONCURRENT_INDEXING_JOBS
+        value: "1"
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b
+      - key: GROQ_FALLBACK_MODELS
+        value: openai/gpt-oss-20b
+      - key: GROQ_REWRITE_MODEL
+        value: openai/gpt-oss-20b
+      - key: GROQ_REASONING_EFFORT
+        value: low
+      - key: HF_HUB_DISABLE_TELEMETRY
+        value: "1"
